@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sakura: var(--sakura);
+  --color-sakura-foreground: var(--sakura-foreground);
+  --color-teal: var(--teal);
+  --color-navy: var(--navy);
+  --color-beige: var(--beige);
+  --color-cream: var(--cream);
+  --font-sans: var(--font-noto-sans);
+  --font-serif: var(--font-noto-serif);
+}
+
+:root {
+  --background: #faf8f5;
+  --foreground: #1a2332;
+  --card: #ffffff;
+  --card-foreground: #1a2332;
+  --primary: #7eb8b3;
+  --primary-foreground: #ffffff;
+  --secondary: #f5ebe0;
+  --secondary-foreground: #1a2332;
+  --muted: #f0ebe4;
+  --muted-foreground: #5c6b7a;
+  --accent: #f8e8ee;
+  --accent-foreground: #1a2332;
+  --border: #e8e0d5;
+  --input: #e8e0d5;
+  --ring: #7eb8b3;
+  --sakura: #e8b4bc;
+  --sakura-foreground: #5c3d42;
+  --teal: #7eb8b3;
+  --navy: #1a2332;
+  --beige: #f5ebe0;
+  --cream: #faf8f5;
+}
+
+.dark {
+  --background: #0f1419;
+  --foreground: #f0ebe4;
+  --card: #1a2332;
+  --card-foreground: #f0ebe4;
+  --primary: #8ec9c4;
+  --primary-foreground: #0f1419;
+  --secondary: #243044;
+  --secondary-foreground: #f0ebe4;
+  --muted: #1a2332;
+  --muted-foreground: #9aa8b5;
+  --accent: #2a3548;
+  --accent-foreground: #f0ebe4;
+  --border: #2a3548;
+  --input: #2a3548;
+  --ring: #8ec9c4;
+  --sakura: #c99aa3;
+  --sakura-foreground: #f8e8ee;
+  --teal: #8ec9c4;
+  --navy: #0f1419;
+  --beige: #243044;
+  --cream: #1a2332;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Japanese-inspired decorative patterns */
+.pattern-seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0c-8 0-15 7-15 15 0 8 7 15 15 15s15-7 15-15C45 7 38 0 30 0zm0 30c-8 0-15 7-15 15 0 8 7 15 15 15s15-7 15-15c0-8-7-15-15-15z' fill='%237eb8b3' fill-opacity='0.06' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.gradient-hero {
+  background: linear-gradient(
+    135deg,
+    var(--cream) 0%,
+    color-mix(in srgb, var(--sakura) 15%, var(--cream)) 40%,
+    color-mix(in srgb, var(--teal) 12%, var(--cream)) 100%
+  );
+}
+
+.dark .gradient-hero {
+  background: linear-gradient(
+    135deg,
+    var(--background) 0%,
+    color-mix(in srgb, var(--navy) 80%, var(--sakura) 8%) 50%,
+    color-mix(in srgb, var(--navy) 90%, var(--teal) 10%) 100%
+  );
+}
+
+/* Smooth theme transition */
+html.transitioning,
+html.transitioning *,
+html.transitioning *::before,
+html.transitioning *::after {
+  transition: background-color 0.4s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.3s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.3s ease-out;
+}
